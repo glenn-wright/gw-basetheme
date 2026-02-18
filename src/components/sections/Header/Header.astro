@@ -1,0 +1,46 @@
+---
+// ./src/sections/Header/Header.astro
+
+import style from "./Header.module.scss";
+import { Logo, Nav } from "@parts/index";
+
+interface Props {
+    /** * Determines the scroll behavior of the header:
+     * - `static`: Header stays at the top of the page.
+     * - `sticky`: Header follows the user down the page.
+     * - `smart`: Header hides on scroll down and reveals on scroll up.
+     * @default "static"
+     */
+    variant?: "static" | "sticky" | "smart";
+}
+
+const { variant = "static" } = Astro.props;
+---
+
+<header
+    class={` ${style["c-header"]} ${style[`c-header--${variant}`]} `}
+    data-header-wrapper
+>
+    <div class={` ${style["c-header__container"]} `}>
+        <div class={` ${style["c-header__logo"]} `}>
+            <Logo />
+        </div>
+
+        <div class={` ${style["c-header__nav"]} `}>
+            <Nav />
+        </div>
+    </div>
+</header>
+
+<script>
+
+    const header = document.querySelector("[data-header-wrapper]");
+    const scrollHeaderLimit = 100;
+
+    window.addEventListener("scroll", function (e) {
+        header.setAttribute(
+            "c-header--scrolled",
+            window.scrollY > scrollHeaderLimit ? "true" : "false",
+        );
+    });
+</script>

@@ -1,0 +1,78 @@
+/* - SCSS Variables - */
+
+// Responsive
+
+
+$breakpoints : (
+
+    sm:             481px,
+    md:             769px,
+    lg:             1281px,
+    
+);
+
+// Colours
+$colours : (
+
+    brand-blue:     #2C0FD6,
+    brand-green:    #B9DE12,
+    brand-orange:   #FF4C00,
+    brand-purple:   #9012DE,
+    brand-red:      #FF003C,
+    brand-yellow:   #FFD900,
+    
+    brand-black:    #000000,
+    brand-white:    #FFFFFF,
+
+    brand-dark:     #14183A,
+    brand-light:    #EEF1FF,
+
+);
+
+// Grid 
+$columns-amount : 12;
+
+/* - CSS Variables - */
+
+:root {
+
+    // Grid
+
+    --container-width: 1400px;
+    --container-gutter-width: 1.5rem;
+
+    // Typography
+
+    --base-font-size: 16px;
+    --brand-font-family: inter, -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+
+
+    // Spacing
+
+    --space-xxs: .25rem;
+    --space-xs: .5rem;
+    --space-sm: .75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-xxl: 3rem;
+
+}
+
+html {
+    color: var(--brand-black);
+    background: var(--brand-white);
+}
+
+
+
+// Dark mode styling
+
+/*
+@media (prefers-color-scheme: dark) {
+  html {
+   background: var(--brand-dark);
+   color:var(--brand-light);
+  }
+}
+*/

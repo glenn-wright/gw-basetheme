@@ -1,0 +1,12 @@
+---
+import style from "./Hero.module.scss";
+import { Container, Button } from "@parts/index";
+---
+
+<section class={`${style["c-hero"]}`}>
+    <Container class={`${style["c-hero__wrapper"]}`}>
+        <div class={`${style["c-hero__content"]}`}>
+            <slot />
+        </div>
+    </Container>
+</section>

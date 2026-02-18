@@ -1,0 +1,9 @@
+---
+// ./src/components/Slide/Slide.astro
+
+import style from './Slide.module.scss';
+---
+
+<li class:list={` ${style["c-slider__slide"]} splide__slide`}>
+    <slot />
+</li>

@@ -1,0 +1,20 @@
+.c-hero
+{
+    background:var(--brand-light);
+    height:clamp(400px, 80vh, 750px);
+    width:100%;
+    display:flex;
+    align-items:center;
+
+    .c-hero__wrapper
+    {
+        display:flex;
+        width:100%;
+
+        .c-hero__content 
+        {
+            display:block;
+        }
+    }
+
+}

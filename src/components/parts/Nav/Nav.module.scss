@@ -1,0 +1,47 @@
+@use '@styles/abstracts/variables.scss'as variables;
+@use "sass:map";
+
+nav.c-nav {
+
+    ul {
+        display: flex;
+
+
+        li {
+            margin-left: var(--space-xxl);
+        }
+
+    }
+
+    @media screen and (max-width:map.get(variables.$breakpoints, 'md')) {
+        position: absolute;
+        width: calc(100% - var(--container-gutter-width) * 2);
+        left: 0;
+        margin: var(--space-md) var(--container-gutter-width);
+
+        ul {
+            flex-direction: column;
+            padding: var(--space-sm) 0;
+
+            li {
+
+                margin-left: 0;
+                background: var(--brand-light);
+                overflow: hidden;
+
+                a {
+                    width: 100%;
+                    display: block;
+                    padding: var(--space-md) var(--space-lg);
+                }
+
+                &:hover {
+                    background: var(--brand-blue);
+                    color: var(--brand-light);
+                    border-radius: var(--space-xxs);
+                }
+            }
+        }
+
+    }
+}

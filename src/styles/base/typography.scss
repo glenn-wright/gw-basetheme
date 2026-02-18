@@ -1,0 +1,149 @@
+/* - Load Satoshi font - */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+
+:root
+{
+
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale; 
+    font-family: var(--brand-font-family);
+    font-size:var(--base-font-size);
+    color: var(--brand-dark);
+    font-display: swap;
+
+}
+
+// Font Sizings
+
+h1
+{
+    font-size:2.986rem;
+    line-height:120%;
+    padding-bottom:1rem;
+    font-weight: 800;
+}
+
+h2
+{
+    font-size:2.488rem;
+    line-height:120%;
+    padding-bottom:1rem;
+    font-weight: 800;
+}
+
+h3
+{
+    font-size:2.074rem;
+    line-height:120%;
+    padding-bottom:1rem;
+    font-weight: 600;
+}
+
+h4
+{
+    font-size:1.728rem;
+    line-height:120%;
+    padding-bottom:1rem;
+}
+
+h5
+{
+    font-size:1.44rem;
+    line-height:120%;
+    padding-bottom:1rem;
+}
+
+h6
+{
+    font-size:1.2rem;
+    line-height:120%;
+    padding-bottom:1rem;
+}
+
+p
+{
+    font-size:1rem;
+    line-height:160%;
+    padding-bottom:1rem;
+    font-weight: 400;
+}
+
+a
+{
+  text-decoration:none;
+  color:inherit;
+}
+
+small
+{
+    font-size:.833rem;
+    line-height:100%;
+}
+
+code
+{
+    font-family:monospace;
+}
+
+button
+{
+  font-family: var(--brand-font-family);
+}
+
+
+
+.u-text 
+{
+
+  // Alignments 
+  &-left
+  {
+    text-align:left;
+  }
+    &-center
+  {
+    text-align:center;
+  }
+    &-right
+  {
+    text-align:right;
+  }
+
+}
+
+
+.u-text 
+{
+
+  // Sizes 
+  &-2xl
+  {
+    font-size:2.986rem;
+  }
+    &-xl
+  {
+    font-size:2.488rem;
+  }
+    &-lg
+  {
+    font-size:2.074rem;
+  }
+
+    &-md
+  {
+    font-size:1.728rem;
+  }
+
+   &-sm
+  {
+    font-size:1.44rem;
+  }
+
+    &-xs
+  {
+    font-size:1.2rem;
+  }
+}

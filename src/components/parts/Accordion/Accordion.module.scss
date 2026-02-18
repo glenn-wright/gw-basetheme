@@ -1,0 +1,36 @@
+@use '@styles/global.scss';
+
+.c-accordion {
+    border-bottom: 1px solid var(--brand-dark);
+    padding: var(--space-md) 0;
+
+    .c-accordion__tab {
+        user-select: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        font-weight:600;
+
+        .c-accordion__icon
+        {
+            transition:.3s;
+            transform-origin:center;
+        }
+
+        &[aria-expanded="true"] {
+           .c-accordion__icon
+           {
+            transform:rotate(-45deg);
+           }
+        }   
+
+    }
+
+    .c-accordion__content {
+        padding: var(--space-xs) 0;
+        padding-top: var(--space-md);
+    }
+
+
+
+}

@@ -1,0 +1,33 @@
+---
+import style from "./Marquee.module.scss";
+
+interface Props {
+    /** Speed of the marquee */
+    speed?: number;
+}
+
+const { speed = 10 } = Astro.props;
+---
+
+<section class="c-marquee">
+    <div class="c-marquee__wrapper" data-speed={speed} data-marquee-wrapper>
+        <div class={`${style[`c-marquee__element`]}`} >
+            <slot />
+        </div>
+    </div>
+
+    <script>
+        import marquee6k from "marquee6k";
+
+        marquee6k.init({
+            selector: "c-marquee__wrapper",
+            pausable: false,
+            tapPause: false,
+            scrubbing: 600,
+            scrubMomentum: false,
+            reverse: false,
+            axis: "x", // 'x' | 'y'
+            direction: "left", // 'left' | 'right' | 'up' | 'down'
+        });
+    </script>
+</section>

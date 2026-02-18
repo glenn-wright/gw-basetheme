@@ -1,0 +1,44 @@
+---
+// ./src/components/Logo/Logo.astro
+import style from "./Logo.module.scss";
+import { siteProps } from "../../../utils/site-config";
+
+interface Props {
+    src?: string,
+    href? : string,
+    logoTitle? : string
+}
+
+let { src, href, logoTitle } = Astro.props;
+
+// If the component has no defined URL from it's prop, then find the logo URL in global site-config.ts
+if (!src) {
+    src = siteProps.logoURL ? siteProps.logoURL : '';
+}
+
+// If the component has no defined title from it's prop, then use the title found in site-config.ts
+if (!logoTitle) {
+    logoTitle  = siteProps.title;
+}
+
+// If the component has no defined homepage link, use '/'
+if (!href) {
+    href = '/';
+}
+
+---
+
+<a href={href}>
+{ src ? (
+    <div class={style["c-logo__wrapper"]}>
+        <picture>
+            <img src={src} alt={`${siteProps.title} logo`} />
+        </picture> 
+    </div>
+) : (
+    <div class={style["c-logo__title"]}>
+    {logoTitle}
+    </div>
+)}
+
+</a>

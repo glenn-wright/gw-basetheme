@@ -1,0 +1,47 @@
+---
+import style from "./Card.module.scss";
+import { Image } from "@parts/index";
+
+interface Props {
+
+    /** The title on the card  */
+    title? : string,
+    /** The picture at the top of the card  */
+    imageSrc? : string,
+    /** The background colour of card */
+    background? : string,
+    /** The text colour of the card */
+    color? : string,
+    /** The icon of the card */
+    iconSrc? : string
+
+} 
+
+const { 
+    title,
+    imageSrc,
+    iconSrc,
+    background = 'brand-light',
+    color = 'brand-dark'
+} = Astro.props;
+---
+
+<section class={`${style["c-card"]} u-bg-${background} u-col-${color}`}>
+
+    <div class={`${style['c-card__picture']}`}>
+         <Image src={`${imageSrc}`}></Image>
+    </div>
+
+    <div class={`${style['c-card__icon']}`}>
+        <Image src={`${iconSrc}`} fit="contain" aspectRatio="16:9"></Image>
+    </div>
+
+    <div class={`${style['c-card__title']}`}>
+       <h2 class="u-text-sm">{title}</h2>
+    </div>
+
+      <div class={`${style['c-card__content']}`}>
+       <slot />
+    </div>
+
+</section>

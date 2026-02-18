@@ -1,0 +1,51 @@
+---
+// ./src/sections/Footer/Footer.astro
+
+import style from './Footer.module.scss';
+import {Grid, GridColumn} from '@parts/index';
+import { siteProps } from '@utils/site-config';
+
+// get current year for copyright
+const currentYear = (new Date()).getFullYear();
+
+
+---
+
+<footer class={` ${style['c-footer']} `}>
+
+    <div class={` ${style['c-footer__nav']}`}>
+        <Grid contained>
+            <GridColumn span={{ sm: 12, md: 6 }} >
+                <h5> Useful links </h5>
+                <p> About Us </p>
+                <p> Our Team </p>
+                <p> Contact Us </p>
+            </GridColumn>
+
+
+            <GridColumn span={{ sm: 12, md: 6 }} >
+                <h5> Legals </h5>
+                <p> Terms and Conditions </p>
+                 <p> Privacy Policy </p>
+                 <p> Cookie Policy </p>
+            </GridColumn>
+
+        </Grid>
+    </div>
+
+    <div class={` ${style['c-footer__bar']} `}>
+        <div class={` ${style['c-footer__inner']}`}>
+              <Grid contained>
+            <GridColumn span={{ sm: 12, md: 6 }} >
+                &copy; {`${siteProps.title} ${currentYear}`}
+            </GridColumn>
+
+
+            <GridColumn span={{ sm: 12, md: 6 }} >
+            </GridColumn>
+
+        </Grid>
+        </div>
+    </div>
+
+</footer>

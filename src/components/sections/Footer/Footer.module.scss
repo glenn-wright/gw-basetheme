@@ -1,0 +1,33 @@
+.c-footer
+{
+    
+
+    .c-footer__nav 
+    {
+        padding-top: var(--space-lg);
+        padding-bottom: var(--space-lg);
+        background: var(--brand-blue);
+        color:var(--brand-light);
+    }
+
+
+
+.c-footer__bar 
+{
+
+
+    background: var(--brand-dark);
+    color: var(--brand-light);
+
+    .c-footer__inner 
+    {
+        max-width: var(--container-width);
+        margin:0 auto;
+        padding-top: var(--space-sm);
+        padding-bottom: var(--space-sm);
+    }
+
+}
+
+
+}

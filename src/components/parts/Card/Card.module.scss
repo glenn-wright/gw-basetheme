@@ -1,0 +1,31 @@
+.c-card
+{
+
+    border-radius: var(--space-sm);
+    overflow:hidden;
+    height:100%;
+    
+    .c-card__icon
+    {
+        max-width:32px;
+        margin:var(--space-md) auto;
+    }
+
+    .c-card__title h2
+    {
+        text-align:center;
+        font-weight:700;
+    }
+
+    .c-card__content 
+    {
+        text-align:center;
+        padding-left: var(--space-sm);
+        padding-right: var(--space-sm);
+    }
+
+    .c-card__picture img
+    {
+        width:100%;
+    }
+}

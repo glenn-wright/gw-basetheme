@@ -1,0 +1,49 @@
+---
+import "../styles/global.scss";
+import "../scripts/main.js";
+import { siteProps } from "../utils/site-config";
+import { Header } from "@sections/index";
+
+interface Props {
+	/** The title of the page  */
+	pageTitle?: string;
+	/** The title of the site (the default comes from your config.ts file, but this can be overwritten as a Layout prop) */
+	siteTitle?: string;
+	/** The description of the page */
+	pageDescription?: string;
+	/** The site author  */
+	siteAuthor?: string;
+	/** The site language */
+	siteLanguage?: string;
+}
+
+// Populate the Layout parameters and the config.ts variables into Astro props.
+
+const {
+	siteTitle = siteProps.title,
+	pageTitle,
+	pageDescription = siteProps.description,
+	siteAuthor = siteProps.author,
+} = Astro.props;
+---
+
+<html lang="en-GB" dir="ltr">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={pageDescription} />
+		<meta name="author" content={siteAuthor} />
+		<title>{pageTitle ? pageTitle + " | " + siteTitle : siteTitle}</title>
+	</head>
+	<body>
+		<a href="#main" class="c-skipnav"> Skip to content </a>
+
+		<Header variant="sticky" />
+
+		<main id="main">
+			<slot />
+		</main>
+	</body>
+</html>

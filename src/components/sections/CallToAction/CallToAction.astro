@@ -1,0 +1,12 @@
+---
+
+import style from './CallToAction.module.scss';
+import { Container } from '@parts/index';
+
+---
+
+<section class={`${style['c-cta']}`}>
+    <Container class={`${style['c-cta__container']}`}>
+        <slot />
+    </Container>
+</section>

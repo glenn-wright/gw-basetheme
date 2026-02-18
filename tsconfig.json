@@ -1,0 +1,14 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"],
+  "compilerOptions": {
+  "baseUrl" : "./src",
+  "paths" : {
+    "@utils/*": ["utils/*"],
+    "@sections/*": ["components/sections/*"],
+    "@parts/*": ["components/parts/*"],
+    "@styles/*": ["styles/*"],
+  }
+}
+}

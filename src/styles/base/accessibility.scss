@@ -1,0 +1,22 @@
+.c-skipnav {
+    background: #000;
+    background: var(--brand-dark);
+    color: var(--brand-light);
+    left: var(--container-gutter-width);
+    padding: 15px;
+    position: absolute;
+    transform: translateY(-150%);
+    transition: transform 0.3s;
+    text-decoration: none;
+    z-index: 9999;
+
+    &:focus {
+        transform: translateY(0%);
+    }
+
+}
+
+// Stops hidden Alpine elements being accesible on page load
+[x-cloak] {
+    display: none !important;
+}

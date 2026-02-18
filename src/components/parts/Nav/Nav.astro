@@ -1,0 +1,36 @@
+---
+// ./src/components/Accordion/Accordion.astro
+import type { Alpine } from "alpinejs";
+import style from "./Nav.module.scss";
+
+// Use the Button module for consistency.
+import { Button } from "@parts/index";
+
+interface Props {}
+---
+
+<div x-data="{mobileOpen : true}">
+    <div class:list={` ${style["c-nav__mobile"]} u-hide@lg u-show@md`}>
+        <Button
+            label="Menu"
+            buttonStyle="solid"
+            @click="mobileOpen = ! mobileOpen"
+            x-html="mobileOpen ? 'Close' : 'Menu'"
+        />
+    </div>
+
+    <nav
+        class={` ${style["c-nav"]} u-show@lg`}
+        x-show="mobileOpen"
+        x-transition
+    >
+        <ul>
+            <li><a href="#"> Home </a></li>
+            <li><a href="#"> Classes </a></li>
+            <li><a href="#"> Timetable </a></li>
+            <li><a href="#"> About </a></li>
+            <li><a href="#"> Join CDA </a></li>
+            <li><a href="#"> News &amp; Events </a></li>
+        </ul>
+    </nav>
+</div>

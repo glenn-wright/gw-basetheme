@@ -1,0 +1,46 @@
+---
+import style from "./Button.module.scss";
+
+interface Props {
+    /** If true, this button will be inactive and disabled.  */
+    disabled?: boolean;
+    /** If true, the button will take up 100% of it's container */
+    fullwidth?: boolean;
+    /** Button style (uses BEM and adds a modifier to a CSS class) */
+    buttonStyle?: "outline" | "solid" | "ghost";
+    /** Button label - a description of what the button does */
+    label?: string;
+    /** Button link - the destination URL */
+    href?: string;
+    /** Button background colour */
+    background?: string;
+    /** Button text colour */
+    color?: string;
+}
+
+const {
+    disabled,
+    fullwidth,
+    buttonStyle = "solid",
+    label = "Button",
+    background = buttonStyle == "solid" ? "brand-dark" : "transparent",
+    color = buttonStyle == "solid" ? "brand-light" : "brand-dark",
+    ...rest
+} = Astro.props;
+
+/* - remove background if the button is not solid - */
+---
+
+<button
+    {disabled}
+    class:list={[
+        style["c-button"],
+        style[`c-button--${buttonStyle}`],
+        `u-bg-${background}`,
+        `u-col-${color}`,
+    ]}
+    aria-label={label}
+    {...rest}
+>
+    <slot />
+</button>

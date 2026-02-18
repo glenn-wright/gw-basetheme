@@ -1,0 +1,58 @@
+@use '../abstracts/variables.scss'as variables;
+
+
+/* - Colour Palette - */
+@each $name,
+$colour in variables.$colours {
+    .u-bg-#{$name} {
+        background:#{$colour};
+    }
+
+    .u-col-#{$name} {
+        color:#{$colour};
+    }
+
+}
+
+:root {
+
+    @each $name,
+    $colour in variables.$colours {
+        --#{$name} : #{$colour};
+    }
+}
+
+/* - Flex vertical align options - */
+
+.u-v-align {
+
+    &-top {
+        align-items: flex-start;
+    }
+
+    &-center {
+        align-items: center;
+    }
+
+    &-bottom {
+        align-items: flex-end;
+    }
+}
+
+/* - Responsive visibility - */
+
+@each $name,
+$breakpoint in variables.$breakpoints {
+    @media screen and (min-width: #{$breakpoint}) {
+        .u-hide\@#{$name} {
+            display : none;
+        }
+    }
+
+     @media screen and (min-width: #{$breakpoint}) {
+        .u-show\@#{$name} {
+            visibility : inherit;
+        }
+    }
+
+}

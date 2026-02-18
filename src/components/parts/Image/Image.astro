@@ -1,0 +1,33 @@
+---
+// ./src/components/Image/Image.astro
+
+import style from './Image.module.scss';
+
+interface Props {
+    /** The URL for the image you want to display */
+    src : string,
+    /** The alternative text if the image does not load  */
+    alt? : string,
+    /** The alternative text if the image does not load  */
+    aspectRatio? : "1:1" | "3:2" | "5:4" | "16:9" | "9:16",
+     /** The object fit parameter for the image  */
+    fit? : "contain" | "cover" | "fill" | "scale-down",
+}
+
+
+const {
+    src,
+    alt,
+    fit,
+    aspectRatio
+} = Astro.props; 
+
+let imgAspectRatio = (aspectRatio?.replace(':','-'));
+
+---
+
+<div>
+    <picture> 
+        <img src={src} alt={alt} class:list={imgAspectRatio}>
+    </picture>
+</div>

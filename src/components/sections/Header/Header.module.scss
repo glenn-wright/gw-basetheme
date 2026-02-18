@@ -1,0 +1,36 @@
+header.c-header {
+    padding: var(--space-md) var(--container-gutter-width);
+    z-index: 99999;
+    transition:.45s;
+
+    .c-header__container {
+        max-width: var(--container-width);
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+    }
+
+
+}
+
+
+.c-header--static {
+    width: 100%;
+}
+
+.c-header--sticky {
+    position: fixed;
+    width: 100%;
+
+    &[c-header--scrolled='true']
+    {
+        background: var(--brand-blue);
+    }
+}
+
+.c-header--smart {
+    position: fixed;
+    width: 100%;
+}

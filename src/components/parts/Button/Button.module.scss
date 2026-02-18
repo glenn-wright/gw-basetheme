@@ -1,0 +1,31 @@
+.c-button {
+
+    border: 1px solid var(--brand-dark);
+    padding: var(--space-sm) var(--space-lg);
+    cursor: pointer;
+    border-radius: var(--space-xxs);
+    font-size: 1rem;
+    transition: .3s;
+
+    &:disabled {
+        opacity: .3;
+        cursor: not-allowed;
+    }
+
+    &--solid {}
+
+    &--ghost {
+        background: rgba(0, 0, 0, 0);
+
+    }
+
+    &--outline 
+    {
+        background : rgba(0,0,0,0);
+    }
+
+    &--fullwidth {
+        width: 100%;
+    }
+
+}

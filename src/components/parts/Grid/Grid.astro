@@ -1,0 +1,17 @@
+---
+// ./src/components/Grid/Grid.astro
+
+interface Props {
+    /** If true, this grid will be put into a container */
+    contained? : boolean
+} 
+
+const {contained} = Astro.props;
+
+---
+
+<section class:list={['o-grid', {'o-contained' : contained}]}>
+    <div class="o-grid__container">
+        <slot />
+    </div>
+</section>

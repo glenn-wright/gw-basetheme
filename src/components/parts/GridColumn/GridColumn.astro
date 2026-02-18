@@ -1,0 +1,44 @@
+---
+// ./src/components/GridColumn/GridColumn.astro
+
+import style from "./GridColumn.module.scss";
+
+interface Props 
+{
+    /** Number of grid columns that this occupies */
+    span: Breakpoints,
+    /** Additional classes  */
+    class? : string
+}
+
+interface Breakpoints 
+{
+    /** Number of grid columns that this occupies on small devices */
+    sm?: number;
+    /** Number of grid columns that this occupies on medium devices */
+    md?: number;
+    /** Number of grid columns that this occupies on larger devices */
+    lg?: number;
+}
+
+const { span } = Astro.props;
+
+function makeGridSpans() {
+
+let spanClasses = [];
+
+for (const [key, value] of Object.entries(span)) {
+  spanClasses.push(`u-span-${value}@${key}`);
+}
+
+return (spanClasses.join(' '));
+
+}
+
+
+
+---
+
+<div class={makeGridSpans()}>
+    <slot />
+</div>

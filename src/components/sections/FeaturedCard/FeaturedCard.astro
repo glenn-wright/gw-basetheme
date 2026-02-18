@@ -1,0 +1,36 @@
+---
+import style from "./FeaturedCard.module.scss";
+import { Container, Grid, GridColumn, Image } from "@parts/index";
+interface Props {
+    /** The column that the content appears on. **/
+    textPosition: "left" | "right";
+    /** The background colour of the featured card */
+    background?: string;
+    /** Featured card image  */
+    imgSrc?: string;
+}
+
+const { textPosition, background = "brand-blue", imgSrc } = Astro.props;
+---
+
+<section class={`${style["c-featuredCard"]} u-bg-${background} `}>
+    <Container>
+        <Grid>
+            <GridColumn
+                span={{ sm: 12, md: 6 }}
+                class={`${style["c-featuredCard__content"]}`}
+            >
+                <slot />
+            </GridColumn>
+
+            <GridColumn
+                span={{ sm: 12, md: 6 }}
+                class={`${style["c-featuredCard__image"]}`}
+            />
+        </Grid>
+    </Container>
+    
+    <div class={`${style["c-featuredCard__background"]} u-show@md u-hide@sm`}>
+        <Image src="/Progessive-Excellence.jpg" fit="contain" />
+    </div>
+</section>

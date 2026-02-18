@@ -1,0 +1,75 @@
+@use 'sass:math';
+@use '../abstracts/variables.scss'as variables;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+main {
+    margin: 0 auto;
+    display: block;
+}
+
+
+section:first-of-type {
+    margin-block-start: 0;
+}
+
+.o-contained {
+
+    margin: 0 auto;
+    box-sizing: border-box;
+    max-width: var(--container-width);
+    padding-left: var(--container-gutter-width);
+    padding-right: var(--container-gutter-width);
+
+}
+
+
+.o-grid {
+
+    .o-grid__container {
+
+        display: flex;
+        flex-wrap: wrap;
+        width: calc(100% + var(--container-gutter-width));
+        gap: var(--container-gutter-width);
+
+     }
+
+}
+
+.o-column__item {
+    display: inline-block;
+    padding-left: var(--container-gutter-width);
+}
+
+
+@for $i from 1 through variables.$columns-amount {
+
+    $col: math.div($i, variables.$columns-amount)*100*1%;
+
+    .u-span-#{$i} {
+        width: calc($col - var(--container-gutter-width));
+    }
+
+}
+
+
+@each $breakpoint,
+$width in variables.$breakpoints {
+    @for $i from 1 through variables.$columns-amount {
+        $col: math.div($i, variables.$columns-amount)*100*1%;
+
+        @media screen and (min-width:#{$width}) {
+            .u-span-#{$i}\@#{$breakpoint} {
+                width: calc($col - var(--container-gutter-width));
+            }
+        }
+    }
+
+}
+
+
